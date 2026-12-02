@@ -1,0 +1,166 @@
+* {
+  box-sizing: border-box;
+}
+
+.from_tag {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 30px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  background-color: #007bff;
+}
+
+.label_tag {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.input_tags {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  margin-bottom: 15px;
+}
+.h2_heading {
+  color: white;
+  margin-top: 0;
+  text-align: center;
+}
+
+.btn {
+  width: 100%;
+  color: blue;
+  background: white;
+  padding: 10px 25px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  margin-top: 15px;
+  border-radius: 4px;
+}
+
+.btn:hover {
+  background: #007bff;
+  border: 2px solid white;
+  color: rgb(255, 255, 255);
+}
+
+.btn:disabled {
+  background: #6c757d; /* dark grey */
+  color: #fff;        /* white text */
+  cursor: not-allowed; /* cursor block */
+  opacity: 0.7;       /* halka transparent effect */
+}
+
+
+.p_tag {
+  color: white;
+}
+
+.error_msg {
+  color: rgb(255, 255, 255);
+  margin-top: 0px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.eyeButton {
+  position: absolute;
+  top: 42%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #555;
+  transition: color 0.2s ease;
+}
+
+.eyeButton:hover {
+  color: #007bff;
+}
+
+.inputWrapper1 {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.roleWrapper {
+  display: flex;
+  gap: 20px;
+  margin: 10px 0;
+}
+
+.roleLabel {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #000000;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Hide default radio */
+.roleLabel input[type="radio"] {
+  display: none;
+}
+
+/* Custom circle (added to span) */
+.roleLabel span {
+  position: relative;
+  padding-left: 24px;
+  line-height: 18px;
+}
+
+/* Outer circle */
+.roleLabel span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;   /* outer size */
+  height: 12px;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+/* Inner circle (hidden by default) */
+.roleLabel span::after {
+  content: "";
+  position: absolute;
+  left: 4px;   /* padding effect */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;   /* smaller than outer */
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+/* Checked state → inner circle visible */
+.roleLabel input[type="radio"]:checked + span::after {
+  background: #000000; /* inner fill */
+}
+
+.role_bg {
+  background: rgb(255, 255, 255);
+  padding: 2px 12px;
+  border-radius: 5px;
+  margin-bottom: 9px;
+  width: 55%;
+}

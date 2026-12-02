@@ -1,0 +1,148 @@
+.heading {
+  color: #007bff;
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.head {
+  color: #007bff;
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.table_tag {
+  width: 90%;
+  max-width: 1400px;
+  border-collapse: collapse;
+
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(87, 87, 87, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 auto;
+  table-layout: fixed;
+}
+
+
+
+.thstyle {
+  background: #007bff;
+  color: white;
+  text-align: center;
+  padding: 12px 5px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.tdstyle {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 15px;
+  color: #374151;
+}
+
+/* .tdstyle:last-child {
+  text-align: center;
+} */
+
+.table_tag tbody tr:hover {
+  background-color: #f3f4f6;
+  transition: background-color 0.3s ease;
+}
+
+.btn {
+  background: white;
+  color: #2563eb;
+  font-weight: 600;
+  padding: 8px 16px;
+  margin: 0 5px;
+  border: 2px solid #2563eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.searchInput {
+  width: 95%;
+  /* margin-top: 5px; */
+  padding: 10px 10px;
+  border: 1px solid #707379;
+  border-radius: 6px;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.3s ease;
+}
+
+.searchInput:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.4);
+}
+
+.searchInput::placeholder {
+  color: #9ca3af;
+  font-size: 13px;
+  text-align: center;
+}
+
+.btn:hover:enabled {
+  background: #007bff;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.btn:disabled {
+  background: #ffffff;
+  color: #666;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ✅ Responsive for small screens */
+@media (max-width: 768px) {
+  .table_tag {
+    width: 100%;
+    font-size: 14px;
+  }
+  .thstyle,
+  .tdstyle {
+    padding: 10px;
+  }
+  .btn {
+    padding: 6px 12px;
+    margin: 2px;
+  }
+}
+
+
+.toggleBtn {
+  background: white;           /* Inactive background */
+  color: #007bff;              /* Project theme blue for text */
+  font-weight: 200;
+  padding: 6px 6px;  
+  margin-top: 4px;         /* Padding adjust */
+  /* margin-right: 1px;           Gap between buttons */
+  border: 2px solid #007bff;  /* Border same as theme */
+  border-radius: 8px;         /* Rounded pill style */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 12px;
+}
+
+.toggleBtn:hover {
+  background: #ffffff;         /* Light hover effect */
+}
+
+.toggleBtn.active {
+  background: #007bff;        /* Sky blue active background */
+  color: white;               /* Active text white */
+  /* border-color: #87ceeb;      Match border with active bg */
+  box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);
+}

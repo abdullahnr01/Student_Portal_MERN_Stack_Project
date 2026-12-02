@@ -8,3 +8,5 @@ frontent/.env
 
 # Ignore logs
 *.log
+# Keep the former nested frontend Git history local
+.git-backups/
