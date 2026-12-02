@@ -5,16 +5,16 @@ const SignUp_middleware = async (req, res, next) => {
     const { firstname, lastname, email, password } = req.body;
     let errors = [];
 
-    if (!firstname || firstname.trim === "") {
+    if (typeof firstname !== "string" || !firstname.trim()) {
       errors.push("First Name is Required - ");
     }
-    if (!lastname || lastname.trim === "") {
+    if (typeof lastname !== "string" || !lastname.trim()) {
       errors.push("Last Name is Required - ");
     }
-    if (!email || email.trim === "") {
+    if (typeof email !== "string" || !email.trim()) {
       errors.push("Email is Required - ");
     }
-    if (!password || password.trim === "") {
+    if (typeof password !== "string" || !password) {
       errors.push("Password is Required - ");
     }
 
@@ -22,7 +22,7 @@ const SignUp_middleware = async (req, res, next) => {
       return res.status(400).json({ message: errors });
     }
 
-    const User_exist = await User.findOne({ email });
+    const User_exist = await User.findOne({ email: email.trim().toLowerCase() });
     if (User_exist) {
       return res.status(409).json({ message: "User already exist this email" });
     }
@@ -38,10 +38,10 @@ const SignIn_middleware = async (req, res, next) => {
     const { email, password } = req.body;
     let errors = [];
 
-    if (!email || email.trim === "") {
+    if (typeof email !== "string" || !email.trim()) {
       errors.push("Email is Required - ");
     }
-    if (!password || password.trim === "") {
+    if (typeof password !== "string" || !password) {
       errors.push("Password is Required - ");
     }
 
@@ -49,7 +49,7 @@ const SignIn_middleware = async (req, res, next) => {
       return res.status(400).json({ message: errors });
     }
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
     if (!user) {
       return res.status(400).json({ message: "Invalid email." });
     }

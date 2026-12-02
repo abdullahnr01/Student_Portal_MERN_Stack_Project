@@ -29,7 +29,7 @@ const signIn_Controller = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {

@@ -103,10 +103,10 @@ const student_login_middleware = async (req, res, next) => {
     const { email, password } = req.body;
     let errors = [];
 
-    if (!email || email.trim === "") {
+    if (typeof email !== "string" || !email.trim()) {
       errors.push("Email is Required - ");
     }
-    if (!password || password.trim === "") {
+    if (typeof password !== "string" || !password) {
       errors.push("Password is Required - ");
     }
 
@@ -114,9 +114,15 @@ const student_login_middleware = async (req, res, next) => {
       return res.status(400).json({ message: errors });
     }
 
-    const user = await Student.findOne({ email });
+    const user = await Student.findOne({ email: email.trim().toLowerCase() });
     if (!user) {
       return res.status(400).json({ message: "Wrong email." });
+    }
+
+    if (!user.password) {
+      return res.status(403).json({
+        message: "Student password has not been set. Ask your teacher to send your login password.",
+      });
     }
 
     next();
