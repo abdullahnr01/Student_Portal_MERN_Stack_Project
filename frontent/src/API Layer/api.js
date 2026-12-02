@@ -422,31 +422,4 @@ export const Student_Info_Update_Data = async (data) => {
   }
 };
 
-// export const student_info_email_password = async (data) => {
-//   try {
-//     const Teachertoken = localStorage.getItem("token");
-//     const response = await axios.post(
-//       "http://localhost:9090/student/send-email",
-//       data,
-//       {
-//         headers: {
-//           Authorization: `Bearer ${Teachertoken}`,
-//         },
-//       }
-//     );
-//     toast.success(response.data.message);
-//     return { success: true, response: response };
-//   } catch (err) {
-//     console.error(`send student email error ${err}`);
-//     if (err.response) {
-//       toast.error(err.response.data?.message);
-//       return {
-//         success: false,
-//         status: err.response.status,
-//         response: err.response,
-//       };
-//     }
-
-//     toast.error("Network error: Please check your internet connection.");
-//   }
-// };
+// end
